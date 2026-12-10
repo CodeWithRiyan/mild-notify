@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ name }}{% endblock %}
+{% block back %}/outbox/{{ name }}{% endblock %}
+{% block content %}
+<p class="small"><a href="/outbox">← Outbox folder</a> · <a href="/log/{{ message_id }}">trace of this message</a></p>
+<h1 class="mono" style="font-size: 18px">{{ name }}</h1>
+<pre>{{ contents }}</pre>
+{% endblock %}

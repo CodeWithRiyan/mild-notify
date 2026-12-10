@@ -1,0 +1,7 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Title: Pesanan INV-1042 telah dikirim
+
+Pesanan Anda sedang dalam perjalanan. Lacak di: https://example.com/track/INV-1042

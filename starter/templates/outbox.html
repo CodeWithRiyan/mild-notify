@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Outbox folder{% endblock %}
+{% block back %}/outbox{% endblock %}
+{% block content %}
+<h1>Outbox folder</h1>
+<p class="lead">What the file provider "sent": <code>{{ dir }}</code>. Emails are <code>.eml</code> files any mail client opens; WhatsApp messages are the Cloud API request that would have been sent.</p>
+{% if files %}
+<table>
+  <tr><th>Written</th><th>File</th><th>Channel</th><th>Size</th><th></th></tr>
+  {% for f in files %}
+  <tr>
+    <td class="small">{{ f.modified }}</td>
+    <td class="mono small"><a href="/outbox/{{ f.name }}">{{ f.name }}</a></td>
+    <td>{{ f.kind }}</td>
+    <td class="small">{{ f.size }} bytes</td>
+    <td class="small"><a href="/log/{{ f.message_id }}">trace</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Empty. <a href="/send">Send an email or WhatsApp message.</a></p>
+{% endif %}
+{% endblock %}

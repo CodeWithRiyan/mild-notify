@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Inbox{% endblock %}
+{% block back %}/my/inbox{% endblock %}
+{% block content %}
+<h1>{{ me.name }}'s inbox</h1>
+<p class="lead">In-app messages, as your application would show them (the same data as <code>GET /inbox</code>). {{ unread }} unread.</p>
+{% if items %}
+<form method="post" action="/my/inbox/read-all"><button>Mark all read</button></form>
+<table>
+  <tr><th>Received</th><th>Message</th><th>Type</th><th></th></tr>
+  {% for item in items %}
+  <tr class="{{ 'unread' if not item.read_at else '' }}">
+    <td class="small">{{ item.created_at }}</td>
+    <td><div class="title">{{ item.title }}</div><div class="small muted" style="white-space: pre-line">{{ item.body }}</div></td>
+    <td><span class="badge">{{ item.type }}</span></td>
+    <td class="actions">
+      {% if item.read_at %}<span class="small muted">read {{ item.read_at }}</span>
+      {% else %}<form class="inline" method="post" action="/my/inbox/{{ item.id }}/read"><button>Mark read</button></form>{% endif %}
+      <div class="small"><a href="/log/{{ item.message_id }}">trace</a></div>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Nothing yet. <a href="/send">Send {{ me.name }} an inbox message.</a></p>
+{% endif %}
+{% endblock %}

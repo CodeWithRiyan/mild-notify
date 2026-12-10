@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block head %}{% if refresh %}<meta http-equiv="refresh" content="1">{% endif %}{% endblock %}
+{% block title %}Trace {{ message.id }}{% endblock %}
+{% block back %}/log/{{ message.id }}{% endblock %}
+{% block content %}
+<p class="small"><a href="/log">← Delivery log</a></p>
+<h1>{{ message.type }} by {{ message.channel }} <span class="badge {{ message.final_status }}">{{ message.final_status }}</span></h1>
+<dl>
+  <dt>Message id</dt><dd class="mono">{{ message.id }}</dd>
+  <dt>To</dt><dd>{% if message.user %}{{ message.user }} · {% endif %}<span class="mono">{{ message.recipient }}</span></dd>
+  <dt>Language</dt><dd>{{ message.locale }}</dd>
+  <dt>Body</dt><dd>{% if message.body_deleted %}deleted by retention {{ message.body_deleted }}{% else %}kept, encrypted{% endif %}</dd>
+  <dt>Idempotency key</dt><dd class="mono small">{{ message.idempotency_key }}</dd>
+  {% if next_attempt_at %}<dt>Next attempt</dt><dd>{{ next_attempt_at }}</dd>{% endif %}
+</dl>
+
+{% if replayable %}
+<form method="post" action="/log/{{ message.id }}/replay">
+  <button class="primary">Replay</button>
+  <span class="small muted">Sends it again if the current preferences and suppression list allow it; quiet hours apply.</span>
+</form>
+{% endif %}
+
+<h2>Timeline</h2>
+<ol class="timeline">
+  {% for e in timeline %}<li><time>{{ e.at }}</time>{{ e.event }}</li>{% endfor %}
+</ol>
+
+<h2>Attempts</h2>
+{% if attempts %}
+<table>
+  <tr><th>#</th><th>Provider</th><th>Status</th><th>Provider id</th><th>Response / error</th><th>At</th></tr>
+  {% for a in attempts %}
+  <tr>
+    <td>{{ a.attempt if a.attempt is not none else "–" }}</td>
+    <td>{{ a.provider }}</td>
+    <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+    <td class="mono small">{% if a.file %}<a href="/outbox/{{ a.file }}">{{ a.provider_message_id }}</a>{% else %}{{ a.provider_message_id or "" }}{% endif %}</td>
+    <td class="small">{% if a.response %}<div class="mono">{{ a.response }}</div>{% endif %}{% if a.error %}<div style="color: var(--bad)">{{ a.error }}</div>{% endif %}</td>
+    <td class="small">{{ a.at }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No attempts yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,4 @@
+# What the starter writes while it runs.
+/starter.db
+/starter.db-*
+/outbox/

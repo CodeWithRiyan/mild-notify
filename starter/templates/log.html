@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Delivery log{% endblock %}
+{% block back %}/log{% endblock %}
+{% block content %}
+<h1>Delivery log</h1>
+<p class="lead">Newest first. Addresses are masked; search by the full address still finds them (also after retention). Click a message for its trace.</p>
+
+<form method="get" action="/log" class="row">
+  <div style="flex-basis: 220px"><label for="recipient">Recipient</label><input type="text" id="recipient" name="recipient" value="{{ filter.recipient }}" placeholder="ada@example.com or +62 812…"></div>
+  <div><label for="channel">Channel</label>
+    <select id="channel" name="channel"><option value="">any</option>
+      {% for c in channels %}<option value="{{ c }}"{% if c == filter.channel %} selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select></div>
+  <div><label for="status">Status</label>
+    <select id="status" name="status"><option value="">any</option>
+      {% for s in statuses %}<option value="{{ s }}"{% if s == filter.status %} selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select></div>
+  <div><label for="from">From (UTC day)</label><input type="text" id="from" name="from" value="{{ filter.from }}" placeholder="2026-11-01"></div>
+  <div><label for="to">To (UTC day)</label><input type="text" id="to" name="to" value="{{ filter.to }}" placeholder="2026-11-30"></div>
+  <div style="flex: 0 0 auto"><button class="primary">Search</button> <a href="/log" class="small">clear</a></div>
+</form>
+{% for p in problems %}<div class="error">{{ p }}</div>{% endfor %}
+
+{% if messages %}
+<table>
+  <tr><th>Created</th><th>Type</th><th>Channel</th><th>To</th><th>Status</th><th>Attempts</th></tr>
+  {% for m in messages %}
+  <tr>
+    <td class="small"><a href="/log/{{ m.id }}">{{ m.created_at }}</a></td>
+    <td>{{ m.type }}</td>
+    <td>{{ m.channel }}</td>
+    <td>{% if m.user %}{{ m.user }} · {% endif %}<span class="mono">{{ m.recipient }}</span></td>
+    <td><span class="badge {{ m.final_status }}">{{ m.final_status }}</span></td>
+    <td>{{ m.attempts }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% if older %}<p><a href="{{ older }}">Older messages →</a></p>{% endif %}
+{% elif paged %}
+<p>No older messages.</p>
+{% else %}
+<p>No messages{% if filter.recipient or filter.channel or filter.status or filter.from or filter.to %} match{% else %} yet. <a href="/send">Send one.</a>{% endif %}</p>
+{% endif %}
+{% endblock %}

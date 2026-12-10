@@ -1,0 +1,5 @@
+{
+  "status": 502,
+  "headers": { "content-type": "text/html" },
+  "body": "<html><head><title>502 Bad Gateway</title></head><body>502 Bad Gateway</body></html>"
+}

@@ -1,0 +1,7 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Title: Selamat datang, Ada Lovelace!
+
+Akun Anda sudah siap. Silakan mulai menjelajah.

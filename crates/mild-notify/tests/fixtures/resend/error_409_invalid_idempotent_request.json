@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": { "content-type": "application/json" },
+  "body": {
+    "statusCode": 409,
+    "message": "Same idempotency key used with a different request payload.",
+    "name": "invalid_idempotent_request"
+  }
+}

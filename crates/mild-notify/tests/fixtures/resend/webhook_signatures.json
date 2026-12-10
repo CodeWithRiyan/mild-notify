@@ -1,0 +1,15 @@
+{
+  "signing_secret": "whsec_bWlsZC1ub3RpZnktbW9jay1yZXNlbmQtd2ViaG9vayE=",
+  "computed_with": "printf '%s.%s.' svix-id svix-timestamp | cat - <file> | openssl dgst -sha256 -mac HMAC -macopt hexkey:<hex of the base64-decoded secret> -binary | base64",
+  "headers": {
+    "webhook_email_bounced.json": { "svix-id": "msg_mock_bounced", "svix-timestamp": "1795294802", "svix-signature": "v1,x1H85aK/71Dy0BH09bi+SyC+gFAlSx7eACRFtUC44J4=" },
+    "webhook_email_bounced_suppressed.json": { "svix-id": "msg_mock_bounced_suppressed", "svix-timestamp": "1795294803", "svix-signature": "v1,a7vK/JjFLaY232EFxEZ2biY6B/roeV9NW393ZjA5NHw=" },
+    "webhook_email_bounced_transient.json": { "svix-id": "msg_mock_bounced_transient", "svix-timestamp": "1795294804", "svix-signature": "v1,2e5IXfQUaV2EUy6Ujtynw6sFyV8bfg3ODcPQ0jkgkr8=" },
+    "webhook_email_complained.json": { "svix-id": "msg_mock_complained", "svix-timestamp": "1795294805", "svix-signature": "v1,0G0qvL9Ca48hWwl1WlSm17GW0hqGcOg7gmUGMIUaSL0=" },
+    "webhook_email_delivered.json": { "svix-id": "msg_mock_delivered", "svix-timestamp": "1795294806", "svix-signature": "v1,NszL/O2wrviRNk395BBsspiTEor6jG4/El5WpWFCiOk=" },
+    "webhook_email_delivery_delayed.json": { "svix-id": "msg_mock_delivery_delayed", "svix-timestamp": "1795294807", "svix-signature": "v1,jUbw5BjYSsqyquZavKLS9tpkBApS6zF6/Az64rBr17g=" },
+    "webhook_email_failed.json": { "svix-id": "msg_mock_failed", "svix-timestamp": "1795294808", "svix-signature": "v1,bybikx7o0RHkO1SaUFvfX+SSntG0zrSF1qdDiWKy+6I=" },
+    "webhook_email_sent.json": { "svix-id": "msg_mock_sent", "svix-timestamp": "1795294809", "svix-signature": "v1,b1euvAEj1SnqAqWNlWAxqE9sLLcXv4FYz9p3hjed6AM=" },
+    "webhook_email_suppressed.json": { "svix-id": "msg_mock_suppressed", "svix-timestamp": "1795294810", "svix-signature": "v1,bXo1e7HWeq2gDCsmc8Etlu9ltTmxJcyo9UdDJuWm3Qs=" }
+  }
+}

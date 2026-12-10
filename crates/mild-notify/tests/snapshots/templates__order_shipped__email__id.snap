@@ -1,0 +1,11 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Subject: Pesanan INV-1042 telah dikirim
+
+Halo Ada Lovelace,
+
+Pesanan INV-1042 Anda sedang dalam perjalanan. Lacak pengirimannya di sini:
+
+https://example.com/track/INV-1042

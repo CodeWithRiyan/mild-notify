@@ -1,0 +1,5 @@
+/target
+/.dev-db/
+/.env
+/mild_notify.db*
+/outbox/

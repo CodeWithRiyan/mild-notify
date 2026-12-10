@@ -1,0 +1,5 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Hi Ada Lovelace, welcome! Your account is ready.

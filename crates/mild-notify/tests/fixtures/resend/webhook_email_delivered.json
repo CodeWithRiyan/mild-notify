@@ -1,0 +1,16 @@
+{
+  "type": "email.delivered",
+  "created_at": "2026-11-21T09:00:03.480Z",
+  "data": {
+    "created_at": "2026-11-21T09:00:00.000000+00:00",
+    "email_id": "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794",
+    "message_id": "<019a5e1c-7d10-7a8b-9c2d-3e4f5a6b7c8d@mild-notify>",
+    "from": "Mild Notify <noreply@mild-notify.test>",
+    "to": ["ada@example.com"],
+    "subject": "Welcome, Ada!",
+    "tags": {
+      "message_id": "019a5e1c-7d10-7a8b-9c2d-3e4f5a6b7c8d",
+      "message_type": "welcome"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Subject: Selamat datang, Ada Lovelace!
+
+Halo Ada Lovelace,
+
+Akun Anda sudah siap. Terima kasih telah bergabung bersama kami.

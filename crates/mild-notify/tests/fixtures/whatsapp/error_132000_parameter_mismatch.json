@@ -1,0 +1,18 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8"
+  },
+  "body": {
+    "error": {
+      "message": "(#132000) Number of parameters does not match the expected number of params",
+      "type": "OAuthException",
+      "code": 132000,
+      "error_data": {
+        "messaging_product": "whatsapp",
+        "details": "body: number of localizable_params (2) does not match the expected number of params (3)"
+      },
+      "fbtrace_id": "AbCdEfGhIjKlMnOpQrStUvW"
+    }
+  }
+}

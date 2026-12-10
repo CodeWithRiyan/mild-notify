@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Send{% endblock %}
+{% block back %}/send{% endblock %}
+{% block content %}
+<h1>Send a test message</h1>
+<p class="lead">What your application does with <code>mild_notify::send()</code>: the message is stored encrypted and queued; a worker renders and delivers it.</p>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+
+<div class="cards">
+{% for t in types %}
+  <form class="card" method="post" action="/send">
+    <h2>{{ t.name }}{% if t.urgent %} <span class="badge">urgent: ignores quiet hours</span>{% endif %}</h2>
+    <input type="hidden" name="type" value="{{ t.name }}">
+    <div class="row">
+      <div>
+        <label for="{{ t.name }}-user">To</label>
+        <select id="{{ t.name }}-user" name="user">
+          {% for u in users %}<option value="{{ u.key }}"{% if u.key == me.key %} selected{% endif %}>{{ u.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="{{ t.name }}-channel">Channel</label>
+        <select id="{{ t.name }}-channel" name="channel">
+          {% for c in t.channels %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="{{ t.name }}-locale">Language</label>
+        <select id="{{ t.name }}-locale" name="locale">
+          {% for l in locales %}<option value="{{ l }}">{{ l }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    {% for v in t.variables %}
+    <label for="{{ t.name }}-{{ v.name }}">{{ v.name }}</label>
+    <input type="text" id="{{ t.name }}-{{ v.name }}" name="var.{{ v.name }}" value="{{ v.sample }}">
+    {% endfor %}
+    <label for="{{ t.name }}-to">Other address <span class="muted">(optional; email or phone instead of the user's own)</span></label>
+    <input type="text" id="{{ t.name }}-to" name="to" placeholder="e.g. not-a-number, to see a failure">
+    <p><button class="primary">Send</button></p>
+  </form>
+{% endfor %}
+</div>
+
+<h2>Things to try</h2>
+<ul class="small">
+  <li><strong>Quiet hours:</strong> give yourself quiet hours covering now on <a href="/my/preferences">Preferences</a>, then send a welcome email: its trace shows it waiting. A password reset goes at once.</li>
+  <li><strong>Opt out and replay:</strong> turn a type off, send it (recorded as <em>opted out</em>), turn it back on, then press <em>Replay</em> on its trace.</li>
+  <li><strong>A failure:</strong> send a WhatsApp message to the other address <code>not-a-number</code>.</li>
+</ul>
+{% endblock %}

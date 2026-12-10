@@ -1,0 +1,18 @@
+{
+  "status": 404,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8"
+  },
+  "body": {
+    "error": {
+      "message": "(#132001) Template name does not exist in the translation",
+      "type": "OAuthException",
+      "code": 132001,
+      "error_data": {
+        "messaging_product": "whatsapp",
+        "details": "template name (order_shipped) does not exist in id"
+      },
+      "fbtrace_id": "AbCdEfGhIjKlMnOpQrStUvW"
+    }
+  }
+}

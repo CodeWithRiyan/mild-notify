@@ -1,0 +1,7 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Title: Order INV-1042 has shipped
+
+Your order is on its way. Track it: https://example.com/track/INV-1042

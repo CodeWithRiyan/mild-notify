@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": { "content-type": "application/json" },
+  "body": {
+    "statusCode": 409,
+    "message": "Same idempotency key used while original request is still in progress.",
+    "name": "concurrent_idempotent_requests"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": 429,
+  "headers": {
+    "content-type": "application/json",
+    "ratelimit-limit": "2",
+    "ratelimit-remaining": "0",
+    "ratelimit-reset": "1",
+    "retry-after": "1"
+  },
+  "body": {
+    "statusCode": 429,
+    "message": "Too many requests. You can only make 2 requests per second. See rate limit response headers for more information. Or contact support to increase rate limit.",
+    "name": "rate_limit_exceeded"
+  }
+}

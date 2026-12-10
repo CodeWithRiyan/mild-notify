@@ -1,0 +1,9 @@
+{% block subject %}Order {{ order_number }} has shipped{% endblock %}
+
+{% block body %}
+Hi {{ name }},
+
+Your order {{ order_number }} is on its way. Track it here:
+
+{{ tracking_url }}
+{% endblock %}

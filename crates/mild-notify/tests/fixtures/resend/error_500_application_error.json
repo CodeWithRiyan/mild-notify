@@ -1,0 +1,9 @@
+{
+  "status": 500,
+  "headers": { "content-type": "application/json" },
+  "body": {
+    "statusCode": 500,
+    "message": "An unexpected error occurred.",
+    "name": "application_error"
+  }
+}

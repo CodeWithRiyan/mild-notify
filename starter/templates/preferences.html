@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Preferences{% endblock %}
+{% block back %}/my/preferences{% endblock %}
+{% block content %}
+<h1>{{ me.name }}'s preferences</h1>
+<p class="lead">What {{ me.name }} wants to receive (the same data as <code>/preferences</code> in the API). Sending and replaying check these.</p>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+{% if whole_channel_off %}
+<div class="warning small">Turned off for a whole channel through the API: {{ whole_channel_off | join(", ") }}. A box ticked here turns that type back on.</div>
+{% endif %}
+
+<form method="post" action="/my/preferences">
+<table>
+  <tr><th>Type</th>{% for c in channels %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.type }}{% if r.urgent %} <span class="badge">urgent</span>{% endif %}</td>
+    {% for cell in r.cells %}
+    <td>{% if cell.supported %}<label class="inline" style="color: inherit; font-size: inherit"><input type="checkbox" name="{{ r.type }}.{{ cell.channel }}"{% if cell.on %} checked{% endif %}> on</label>{% else %}<span class="muted">–</span>{% endif %}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+<button class="primary">Save</button>
+</form>
+
+<h2>Quiet hours</h2>
+<p class="small muted">Non-urgent email and WhatsApp messages wait until they end. Urgent ones (password reset) and the inbox do not wait.</p>
+{% if quiet %}
+<p>Now: {{ quiet.starts_at }}–{{ quiet.ends_at }} in {{ quiet.time_zone }}.
+{% if quiet.quiet_now_until %}<strong>Quiet now</strong>, until {{ quiet.quiet_now_until }}.{% else %}Not quiet right now.{% endif %}</p>
+{% else %}
+<p>None set.</p>
+{% endif %}
+<form method="post" action="/my/preferences/quiet-hours" class="row">
+  <div style="flex-basis: 200px"><label for="time_zone">Time zone</label>
+    <input type="text" id="time_zone" name="time_zone" list="zones" value="{{ quiet.time_zone if quiet else me.time_zone }}"></div>
+  <datalist id="zones">
+    <option value="Asia/Jakarta"><option value="Asia/Singapore"><option value="Europe/London"><option value="Europe/Berlin"><option value="America/New_York"><option value="UTC">
+  </datalist>
+  <div><label for="starts_at">From</label><input type="time" id="starts_at" name="starts_at" value="{{ quiet.starts_at if quiet else '22:00' }}"></div>
+  <div><label for="ends_at">Until</label><input type="time" id="ends_at" name="ends_at" value="{{ quiet.ends_at if quiet else '07:00' }}"></div>
+  <div style="flex: 0 0 auto">
+    <button class="primary" name="action" value="save">Save quiet hours</button>
+    {% if quiet %}<button name="action" value="clear">Clear</button>{% endif %}
+  </div>
+</form>
+{% endblock %}

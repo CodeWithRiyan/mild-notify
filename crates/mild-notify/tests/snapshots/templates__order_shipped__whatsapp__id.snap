@@ -1,0 +1,5 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Halo Ada Lovelace, pesanan INV-1042 Anda telah dikirim. Lacak di: https://example.com/track/INV-1042

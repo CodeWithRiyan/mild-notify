@@ -1,0 +1,11 @@
+{% block subject %}Reset your password{% endblock %}
+
+{% block body %}
+Hi {{ name }},
+
+We received a request to reset your password. Open this link within {{ expires_minutes }} minutes:
+
+{{ reset_url }}
+
+If you did not ask for this, you can ignore this email.
+{% endblock %}

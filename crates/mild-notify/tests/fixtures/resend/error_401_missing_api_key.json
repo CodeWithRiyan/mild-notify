@@ -1,0 +1,9 @@
+{
+  "status": 401,
+  "headers": { "content-type": "application/json" },
+  "body": {
+    "statusCode": 401,
+    "message": "Missing API key in the authorization header. Include the following header Authorization: Bearer YOUR_API_KEY in the request.",
+    "name": "missing_api_key"
+  }
+}

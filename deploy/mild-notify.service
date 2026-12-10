@@ -1,0 +1,37 @@
+# systemd unit for the mild-notify server.
+#
+#   sudo install -m 0755 target/release/mild-notify /usr/local/bin/mild-notify
+#   sudo useradd --system --home /var/lib/mild-notify --create-home mild-notify
+#   sudo install -d -m 0750 -o root -g mild-notify /etc/mild-notify
+#   sudo install -m 0640 -o root -g mild-notify .env.production /etc/mild-notify/env
+#   sudo cp deploy/mild-notify.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mild-notify
+#   journalctl -u mild-notify -f
+
+[Unit]
+Description=mild-notify (notifications: outbox workers, inbox API, webhooks)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=mild-notify
+Group=mild-notify
+WorkingDirectory=/var/lib/mild-notify
+# DATABASE_URL, MILD_*, RESEND_*, SMTP_*, WHATSAPP_* (see .env.example)
+EnvironmentFile=/etc/mild-notify/env
+Environment=RUST_LOG=info
+ExecStart=/usr/local/bin/mild-notify
+# SIGTERM: stop accepting requests, close live streams, let workers finish.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=2
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/mild-notify
+
+[Install]
+WantedBy=multi-user.target

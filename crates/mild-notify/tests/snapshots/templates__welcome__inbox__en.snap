@@ -1,0 +1,7 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Title: Welcome, Ada Lovelace!
+
+Your account is ready. Take a look around.

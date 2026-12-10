@@ -1,0 +1,20 @@
+{
+  "status": 401,
+  "headers": {
+    "content-type": "application/json; charset=UTF-8",
+    "www-authenticate": "OAuth \"Facebook Platform\" \"invalid_request\" \"Error validating access token: Session has expired on Saturday, 21-Nov-26 01:00:00 PST.\""
+  },
+  "body": {
+    "error": {
+      "message": "Error validating access token: Session has expired on Saturday, 21-Nov-26 01:00:00 PST.",
+      "type": "OAuthException",
+      "code": 190,
+      "error_subcode": 463,
+      "error_data": {
+        "messaging_product": "whatsapp",
+        "details": "The access token has expired."
+      },
+      "fbtrace_id": "AbCdEfGhIjKlMnOpQrStUvW"
+    }
+  }
+}

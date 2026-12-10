@@ -1,0 +1,9 @@
+{% block subject %}Pesanan {{ order_number }} telah dikirim{% endblock %}
+
+{% block body %}
+Halo {{ name }},
+
+Pesanan {{ order_number }} Anda sedang dalam perjalanan. Lacak pengirimannya di sini:
+
+{{ tracking_url }}
+{% endblock %}

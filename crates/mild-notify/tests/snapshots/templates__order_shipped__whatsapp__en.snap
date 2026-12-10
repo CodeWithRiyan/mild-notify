@@ -1,0 +1,5 @@
+---
+source: crates/mild-notify/tests/templates.rs
+expression: text
+---
+Hi Ada Lovelace, your order INV-1042 has shipped. Track it: https://example.com/track/INV-1042

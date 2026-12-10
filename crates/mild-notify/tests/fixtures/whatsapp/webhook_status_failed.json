@@ -1,0 +1,40 @@
+{
+  "object": "whatsapp_business_account",
+  "entry": [
+    {
+      "id": "102290129340398",
+      "changes": [
+        {
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "15550783881",
+              "phone_number_id": "106540352242922"
+            },
+            "statuses": [
+              {
+                "id": "wamid.HBgNNjI4MTIzNDU2Nzg5MBUCABEYEjNFQjBDMEI5QTI4RTg2ODlBMQA=",
+                "status": "failed",
+                "timestamp": "1795300003",
+                "recipient_id": "6281234567890",
+                "biz_opaque_callback_data": "019a5e1c-7d10-7a8b-9c2d-3e4f5a6b7c8d",
+                "errors": [
+                  {
+                    "code": 131026,
+                    "title": "Message undeliverable",
+                    "message": "Message undeliverable",
+                    "error_data": {
+                      "details": "Message Undeliverable."
+                    },
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                  }
+                ]
+              }
+            ]
+          },
+          "field": "messages"
+        }
+      ]
+    }
+  ]
+}

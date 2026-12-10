@@ -1,0 +1,10 @@
+{
+  "app_secret": "mock_app_secret_0000",
+  "computed_with": "openssl dgst -sha256 -hmac <app_secret> -r <file>  (outside the code under test)",
+  "x-hub-signature-256": {
+    "webhook_status_delivered.json": "sha256=3fb961c403cb7676a3679246da0be5e1ae74e25ca9cb81bcefce4d4143808050",
+    "webhook_status_failed.json": "sha256=87f0393db60d56b432d88a3cb0db9f91ba9bd913540fde9d6262a34678f9cebc",
+    "webhook_status_read.json": "sha256=abe2c00b1452abfeba61d99fac6f0fe741f506c9d30b4f7196d2a2a74b368227",
+    "webhook_status_sent.json": "sha256=ed78928fed7cd0d734cd4d88e36129b0e5ecc5de407be82f23c9459c32bea61d"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "headers": { "content-type": "application/json; charset=UTF-8" },
+  "body": {
+    "messaging_product": "whatsapp",
+    "contacts": [{ "input": "6281234567890", "wa_id": "6281234567890" }],
+    "messages": [{ "id": "wamid.HBgNNjI4MTIzNDU2Nzg5MBUCABEYEjNFQjBDMEI5QTI4RTg2ODlBMQA=", "message_status": "accepted" }]
+  }
+}

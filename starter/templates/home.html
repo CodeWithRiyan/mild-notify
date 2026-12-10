@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>mild-notify starter</h1>
+<p class="lead">The real service — outbox, workers, providers, delivery log — running on this computer, with a page for each thing you can do.</p>
+
+<div class="cards">
+  <div class="card">
+    <h2><a href="/send">Send a test message</a></h2>
+    <p class="small">Welcome, password reset or order shipped, to Ada or Bob, by email, WhatsApp or the in-app inbox.</p>
+  </div>
+  <div class="card">
+    <h2><a href="/my/inbox">Read the inbox</a></h2>
+    <p class="small">In-app messages for whoever you are ({{ me.name }} now; switch at the top right).</p>
+  </div>
+  <div class="card">
+    <h2><a href="/log">Delivery log</a></h2>
+    <p class="small">Every message, each attempt, quiet-hour waits and replays. Replay failed or opted-out messages from their trace.</p>
+  </div>
+  <div class="card">
+    <h2><a href="/my/preferences">Preferences</a></h2>
+    <p class="small">What {{ me.name }} receives on which channel, and quiet hours in their time zone.</p>
+  </div>
+</div>
+
+<h2>Where things go</h2>
+<dl>
+  <dt>Email</dt><dd>{{ email_providers }}</dd>
+  <dt>WhatsApp</dt><dd>{{ whatsapp_providers }}</dd>
+  <dt>Inbox</dt><dd>{{ inbox_providers }} (shown on the Inbox page)</dd>
+  <dt>Outbox folder</dt><dd><code>{{ outbox }}</code> — the file provider writes each email and WhatsApp message here; see <a href="/outbox">Outbox folder</a></dd>
+  <dt>Database</dt><dd><code>{{ database }}</code> (SQLite; settings are stored here too)</dd>
+</dl>
+
+<h2>Try the HTTP API</h2>
+<p class="small">The inbox and preferences API your front end would call is served here too. A token for {{ me.name }}, valid 12 hours:</p>
+<pre>TOKEN={{ token }}
+curl -s -H "Authorization: Bearer $TOKEN" {{ base_url }}/inbox
+curl -s -H "Authorization: Bearer $TOKEN" {{ base_url }}/inbox/unread-count
+curl -s -H "Authorization: Bearer $TOKEN" {{ base_url }}/preferences</pre>
+
+<h2>Demo users</h2>
+<table>
+  <tr><th>Name</th><th>Email</th><th>WhatsApp</th><th>Time zone</th><th>User id</th></tr>
+  {% for u in users %}
+  <tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.phone }}</td><td>{{ u.time_zone }}</td><td class="mono small">{{ u.id }}</td></tr>
+  {% endfor %}
+</table>
+<p class="small muted">Organization <code>{{ organization }}</code>, unit <code>{{ unit }}</code>.</p>
+{% endblock %}

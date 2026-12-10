@@ -1,0 +1,11 @@
+{% block subject %}Atur ulang kata sandi Anda{% endblock %}
+
+{% block body %}
+Halo {{ name }},
+
+Kami menerima permintaan untuk mengatur ulang kata sandi Anda. Buka tautan berikut dalam {{ expires_minutes }} menit:
+
+{{ reset_url }}
+
+Jika Anda tidak memintanya, abaikan email ini.
+{% endblock %}
